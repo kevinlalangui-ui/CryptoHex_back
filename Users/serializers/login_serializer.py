@@ -52,7 +52,7 @@ class LoginSerializer(serializers.ModelSerializer):
             "data": {
                 "nombre": user.nombre,
                 "email": user.email,
-                "role": user.role.nombre,
+    "role": user.role.nombre,
                 "refreshToken": str(refresh),
                 "token": str(refresh.access_token)
             }

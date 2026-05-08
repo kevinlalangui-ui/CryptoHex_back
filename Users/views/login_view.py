@@ -7,7 +7,7 @@ from Users.serializers import LoginSerializer
 
 
 class LoginView(APIView):
-    permission_classes = [AllowAny] #no hace falta estr autenticado para en
+    permission_classes = [AllowAny] #no hace falta estar autenticado para en
                                     #entrar a esta vista
     def post(self, request):
         serializer = LoginSerializer(data=request.data)
@@ -15,3 +15,7 @@ class LoginView(APIView):
             return Response(serializer.validated_data, status=status.HTTP_200_OK)
         else:
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+
+

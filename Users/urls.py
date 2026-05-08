@@ -1,7 +1,8 @@
+from django.contrib.auth.views import LogoutView
 from django.urls import path
 
 from Users.views import UsersView, RegisterView, LoginView
-
+#me falta inculir ruta e importacion de tweet
 urlpatterns = [
     path('todos-usuarios/', UsersView.as_view()),
     path("register/", RegisterView.as_view()),

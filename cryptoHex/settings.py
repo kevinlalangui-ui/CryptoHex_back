@@ -54,7 +54,7 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt",
 
     # Aplicaciones que vayamos creando
-    'Users',
+    'Users','Tweets',
 ]
 
 
