@@ -7,13 +7,13 @@ class TweetSerializer(serializers.ModelSerializer):
     class Meta:
         model = Tweets
         fields=(
-            "id","contenido","token","tag1","tag2","tag3"
+            "id","contenido","token","tag1","tag2","tag3","fecha_creacion"
         )
 
-    def validate(self,data):
-        for tag in ["tag1","tag2","tag3"]:
-            if data.get(tag, None) is None:
-                pass
-            else:
-                if not data.get(tag).isalpha():
+    def validate(self, data):
+        for tag in ["tag1", "tag2", "tag3"]:
+            valor = data.get(tag)
+            if valor is not None and valor != "":  # ← añade esta condición
+                if not valor.isalpha():
                     raise serializers.ValidationError("los tag deben contener solo letras")
+        return data

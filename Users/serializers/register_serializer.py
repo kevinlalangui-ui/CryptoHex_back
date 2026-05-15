@@ -63,6 +63,7 @@ class RegisterSerializer(serializers.ModelSerializer):
         user = CustomUser.objects.create(
             email=validated_data["email"],
             nombre=validated_data["nombre"],
+            role = rol_por_defecto####
         )
         user.set_password(password)
         user.save()

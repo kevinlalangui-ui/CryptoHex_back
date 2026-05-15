@@ -4,7 +4,7 @@ from django.db import models
 
 class Tweets(models.Model):
     #preguntar si debemos poner slug field, algo privado?
-    contenido = models.CharField(max_length=180,blank=False,null=False,unique=False)
+    contenido = models.CharField(max_length=250,blank=False,null=False,unique=False)
     usuario = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name='tweets')
     token = models.CharField(max_length=10,blank=False,null=False,unique=False)
     fecha_creacion = models.DateTimeField(auto_now_add=True)#hace cuanto se ha creado , algo de una librería
